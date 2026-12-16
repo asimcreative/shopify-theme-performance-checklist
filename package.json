@@ -1,0 +1,32 @@
+{
+  "name": "shopify-theme-performance-checklist",
+  "version": "1.0.0",
+  "description": "Practical Shopify theme speed checklist with before/after Liquid snippets: responsive images with image_url, lazy loading, fonts, app cleanup, LCP, CLS and INP fixes, Liquid render loops, preload and critical CSS. Interactive scoring checklist included.",
+  "private": true,
+  "type": "module",
+  "homepage": "https://asimcreative.github.io/shopify-theme-performance-checklist/",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "build": "node scripts/build-markdown.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "keywords": [
+    "shopify",
+    "shopify-theme",
+    "shopify-speed",
+    "core-web-vitals",
+    "liquid",
+    "performance",
+    "checklist",
+    "page-speed"
+  ],
+  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asimcreative/shopify-theme-performance-checklist.git"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
