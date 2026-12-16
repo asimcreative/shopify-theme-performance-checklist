@@ -3,6 +3,7 @@
 
 import images from './data/images.js';
 import fonts from './data/fonts.js';
+import apps from './data/apps.js';
 
 /** Weight of each impact level in the score. */
 export const IMPACT_WEIGHTS = { high: 3, medium: 2, low: 1 };
@@ -15,7 +16,7 @@ export const METRICS = {
   TTFB: { name: 'Time to First Byte', good: '0.8 s or less' },
 };
 
-export const categories = [images, fonts];
+export const categories = [images, fonts, apps];
 
 /** Every item with its category id, in display order. */
 export const items = categories.flatMap((category) =>
