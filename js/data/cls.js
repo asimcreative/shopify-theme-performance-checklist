@@ -51,12 +51,20 @@ export default {
         'Place slow widgets below the add-to-cart button, not above it.',
       ],
       lang: 'liquid',
-      before: `{%- when '@app' -%}
-  {% render block %}`,
-      after: `{%- when '@app' -%}
-  <div class="product__app-block" style="min-height: 24px;">
-    {% render block %}
-  </div>`,
+      before: `{%- for block in section.blocks -%}
+  {%- case block.type -%}
+    {%- when '@app' -%}
+      {% render block %}
+  {%- endcase -%}
+{%- endfor -%}`,
+      after: `{%- for block in section.blocks -%}
+  {%- case block.type -%}
+    {%- when '@app' -%}
+      <div class="product__app-block" style="min-height: 24px;">
+        {% render block %}
+      </div>
+  {%- endcase -%}
+{%- endfor -%}`,
     },
     {
       id: 'font-fallback-metrics',
