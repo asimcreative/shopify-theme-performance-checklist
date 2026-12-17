@@ -3,30 +3,104 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Shopify Theme Performance Checklist: speed up LCP, CLS and INP</title>
-  <meta name="description" content="Interactive Shopify theme speed checklist: 45 fixes for images, fonts, apps, LCP, CLS, INP, Liquid loops, preload and critical CSS, with before/after Liquid code and a score saved in your browser.">
+  <title>Shopify Theme Performance Checklist: 45 speed fixes</title>
+  <meta name="description" content="Free interactive Shopify theme speed checklist: 45 fixes for images, fonts, apps, LCP, CLS and INP, with before/after Liquid and a saved score.">
   <meta name="author" content="Muhammad Asim Saleem">
   <meta name="theme-color" content="#0f3d2e">
   <link rel="canonical" href="https://asimcreative.github.io/shopify-theme-performance-checklist/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Shopify Theme Performance Checklist">
-  <meta property="og:title" content="Shopify Theme Performance Checklist">
+  <meta property="og:title" content="Shopify Theme Performance Checklist: 45 speed fixes">
   <meta property="og:description" content="45 practical fixes for a faster Shopify store, with before/after Liquid snippets. Tick them off and watch your score go up.">
   <meta property="og:url" content="https://asimcreative.github.io/shopify-theme-performance-checklist/">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Shopify Theme Performance Checklist">
+  <meta property="og:image" content="https://asimcreative.github.io/shopify-theme-performance-checklist/docs/screenshot.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="Shopify Theme Performance Checklist with the score panel, Core Web Vitals targets and the first checklist items">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shopify Theme Performance Checklist: 45 speed fixes">
   <meta name="twitter:description" content="Images, fonts, apps, LCP, CLS, INP, Liquid loops, preload and critical CSS: an interactive checklist with before/after Liquid.">
+  <meta name="twitter:image" content="https://asimcreative.github.io/shopify-theme-performance-checklist/docs/screenshot.png">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "TechArticle",
-    "headline": "Shopify Theme Performance Checklist",
-    "description": "Practical Shopify theme speed checklist with before/after Liquid snippets for images, fonts, apps, Core Web Vitals, Liquid loops, preload and critical CSS.",
-    "url": "https://asimcreative.github.io/shopify-theme-performance-checklist/",
-    "inLanguage": "en",
-    "author": { "@type": "Person", "name": "Muhammad Asim Saleem", "url": "https://www.asimsaleem.dev" }
-  }
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Shopify Theme Performance Checklist",
+          "description": "Interactive Shopify theme speed checklist with 45 fixes for images, fonts, apps, LCP, CLS, INP, Liquid render loops, preload and critical CSS, with before/after Liquid code and a score saved in the browser.",
+          "url": "https://asimcreative.github.io/shopify-theme-performance-checklist/",
+          "image": "https://asimcreative.github.io/shopify-theme-performance-checklist/docs/screenshot.png",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Any (web browser)",
+          "browserRequirements": "Requires JavaScript",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "inLanguage": "en",
+          "codeRepository": "https://github.com/asimcreative/shopify-theme-performance-checklist",
+          "license": "https://opensource.org/licenses/MIT",
+          "author": {
+            "@type": "Person",
+            "name": "Muhammad Asim Saleem",
+            "url": "https://www.asimsaleem.dev",
+            "sameAs": [
+              "https://github.com/asimcreative",
+              "https://www.linkedin.com/in/asimcreative"
+            ]
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is the Shopify Theme Performance Checklist free?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. The checklist and its source code are free and open source under the MIT licence. There is no sign-up, no tracking and no cookies."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will this get my store to 100 on PageSpeed Insights?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Probably not, and it does not need to. Shopify's own scripts and checkout features cost some points on every store. Aim for good Core Web Vitals from real visitors (LCP 2.5 s or less, CLS 0.1 or less, INP 200 ms or less)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is this for Dawn only?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Examples use Dawn's naming because it is Shopify's reference theme, but every item applies to any Online Store 2.0 theme, and most to older themes too."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do I need to code?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Items under measuring, apps and fonts are mostly settings and cleanup. Image, LCP, CLS and Liquid items need small edits in Online Store > Themes > Edit code. Always duplicate the theme first."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Where is my progress stored?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Only in your browser's localStorage. Nothing is sent anywhere. Clearing site data removes it, so use Export progress to keep a copy."
+              }
+            }
+          ]
+        }
+      ]
+    }
   </script>
   <script>
     // Apply the saved or preferred theme before first paint.
@@ -137,6 +211,27 @@
         </div>
       </section>
     </div>
+
+    <section class="wrap about" aria-labelledby="about-title">
+      <div class="about-intro">
+        <h2 id="about-title">About this checklist</h2>
+        <p>The Shopify Theme Performance Checklist is a free, open-source list of 45 fixes in 10 areas for faster Shopify themes: measuring, images, fonts, apps and third-party scripts, LCP, CLS, INP, Liquid render loops, preload and resource hints, and critical CSS. Most items show the theme code before and after the fix, why it matters and which Core Web Vital it improves.</p>
+        <p>It is written for store owners who edit their theme, freelancers who audit stores and theme developers. The same items are available as <a href="https://github.com/asimcreative/shopify-theme-performance-checklist/blob/main/CHECKLIST.md">Markdown on GitHub</a>. Built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>.</p>
+      </div>
+      <div class="faq">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <h3>Is the Shopify Theme Performance Checklist free?</h3>
+        <p>Yes. The checklist and its source code are free and open source under the MIT licence. There is no sign-up, no tracking and no cookies.</p>
+        <h3>Will this get my store to 100 on PageSpeed Insights?</h3>
+        <p>Probably not, and it does not need to. Shopify's own scripts and checkout features cost some points on every store. Aim for good Core Web Vitals from real visitors (LCP 2.5 s or less, CLS 0.1 or less, INP 200 ms or less).</p>
+        <h3>Is this for Dawn only?</h3>
+        <p>No. Examples use Dawn's naming because it is Shopify's reference theme, but every item applies to any Online Store 2.0 theme, and most to older themes too.</p>
+        <h3>Do I need to code?</h3>
+        <p>Items under measuring, apps and fonts are mostly settings and cleanup. Image, LCP, CLS and Liquid items need small edits in Online Store &gt; Themes &gt; Edit code. Always duplicate the theme first.</p>
+        <h3>Where is my progress stored?</h3>
+        <p>Only in your browser's localStorage. Nothing is sent anywhere. Clearing site data removes it, so use Export progress to keep a copy.</p>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">

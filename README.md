@@ -1,15 +1,14 @@
-# Shopify Theme Performance Checklist
+# Shopify Theme Performance Checklist: 45 speed fixes for LCP, CLS and INP
 
-A practical **Shopify theme speed checklist** with before/after Liquid snippets: responsive images with `image_url` and `srcset`, lazy loading, fonts, app cleanup, **LCP, CLS and INP** fixes, Liquid render loops, preload and critical CSS. Use the **interactive checklist** to tick items off and get a score that is saved in your browser.
+Shopify Theme Performance Checklist is a free, open-source interactive **Shopify theme speed checklist** for store owners, freelancers and theme developers that lists 45 theme code fixes with before/after Liquid snippets: responsive images with `image_url` and `srcset`, lazy loading, fonts, app cleanup, **LCP, CLS and INP** fixes, Liquid render loops, preload and critical CSS. Tick items off to get a score that is saved in your browser. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
 **Live checklist:** https://asimcreative.github.io/shopify-theme-performance-checklist/
 
-[![CI](https://github.com/asimcreative/shopify-theme-performance-checklist/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/shopify-theme-performance-checklist/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Items: 45](https://img.shields.io/badge/checklist-45%20items-0f7a4f.svg)](CHECKLIST.md)
-[![Core Web Vitals](https://img.shields.io/badge/Core%20Web%20Vitals-LCP%20%7C%20CLS%20%7C%20INP-8fdc5f.svg)](#core-web-vitals-targets)
-[![Shopify Online Store 2.0](https://img.shields.io/badge/Shopify-Online%20Store%202.0-95bf47.svg)](https://shopify.dev/docs/storefronts/themes)
-[![Live demo](https://img.shields.io/badge/demo-GitHub%20Pages-222.svg)](https://asimcreative.github.io/shopify-theme-performance-checklist/)
+[![CI](https://github.com/asimcreative/shopify-theme-performance-checklist/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/shopify-theme-performance-checklist/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Items: 45](https://img.shields.io/badge/checklist-45%20items-0f7a4f.svg)](CHECKLIST.md) [![Core Web Vitals](https://img.shields.io/badge/Core%20Web%20Vitals-LCP%20%7C%20CLS%20%7C%20INP-8fdc5f.svg)](#core-web-vitals-targets) [![Shopify Online Store 2.0](https://img.shields.io/badge/Shopify-Online%20Store%202.0-95bf47.svg)](https://shopify.dev/docs/storefronts/themes) [![Live demo](https://img.shields.io/badge/demo-GitHub%20Pages-222.svg)](https://asimcreative.github.io/shopify-theme-performance-checklist/)
+
+**Run it locally:** `git clone https://github.com/asimcreative/shopify-theme-performance-checklist.git && cd shopify-theme-performance-checklist && npm start`
+
+[![Shopify Theme Performance Checklist: score panel, Core Web Vitals targets and the first checklist items with impact and metric tags](docs/screenshot.png)](https://asimcreative.github.io/shopify-theme-performance-checklist/)
 
 Most "speed up your Shopify store" advice stops at "compress your images and remove apps". This checklist shows **what to change in the theme code**: the exact Liquid filters, parameters and patterns, with the code before and after, why it matters, and which Core Web Vital it improves. It is written for store owners who edit their theme, freelancers who audit stores, and theme developers.
 
@@ -109,15 +108,29 @@ npm test
 
 ## FAQ
 
-**Will this get my store to 100 on PageSpeed Insights?** Probably not, and it does not need to. Shopify's own scripts and checkout features cost some points on every store. Aim for good Core Web Vitals from real visitors (the targets above), which is what search engines and customers notice.
+### Is the Shopify Theme Performance Checklist free?
 
-**Is this for Dawn only?** No. Examples use Dawn's naming because it is Shopify's reference theme, but every item applies to any Online Store 2.0 theme, and most to older themes too.
+Yes. The checklist and its source code are free and open source under the MIT licence. There is no sign-up, no tracking and no cookies.
 
-**Do I need to code?** Items under measuring, apps and fonts are mostly settings and cleanup. Image, LCP, CLS and Liquid items need small edits in **Online Store > Themes > Edit code**. Always duplicate the theme first.
+### Will this get my store to 100 on PageSpeed Insights?
 
-**Where is my progress stored?** Only in your browser's `localStorage` under `stpc-progress-v1`. Nothing is sent anywhere. Clearing site data removes it, so export it if it matters.
+Probably not, and it does not need to. Shopify's own scripts and checkout features cost some points on every store. Aim for good Core Web Vitals from real visitors (the targets above), which is what search engines and customers notice.
 
-**Can I add my own items?** Yes: add an object to a file in `js/data/`, run `npm run build` and `npm test`.
+### Is this for Dawn only?
+
+No. Examples use Dawn's naming because it is Shopify's reference theme, but every item applies to any Online Store 2.0 theme, and most to older themes too.
+
+### Do I need to code?
+
+Items under measuring, apps and fonts are mostly settings and cleanup. Image, LCP, CLS and Liquid items need small edits in **Online Store > Themes > Edit code**. Always duplicate the theme first.
+
+### Where is my progress stored?
+
+Only in your browser's `localStorage` under `stpc-progress-v1`. Nothing is sent anywhere. Clearing site data removes it, so export it if it matters.
+
+### Can I add my own items?
+
+Yes: add an object to a file in `js/data/`, run `npm run build` and `npm test`.
 
 ## Contributing
 
