@@ -4,11 +4,11 @@ A practical **Shopify theme speed checklist** with before/after Liquid snippets:
 
 **Live checklist:** https://asimcreative.github.io/shopify-theme-performance-checklist/
 
+[![CI](https://github.com/asimcreative/shopify-theme-performance-checklist/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/shopify-theme-performance-checklist/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Items: 45](https://img.shields.io/badge/checklist-45%20items-0f7a4f.svg)](CHECKLIST.md)
 [![Core Web Vitals](https://img.shields.io/badge/Core%20Web%20Vitals-LCP%20%7C%20CLS%20%7C%20INP-8fdc5f.svg)](#core-web-vitals-targets)
 [![Shopify Online Store 2.0](https://img.shields.io/badge/Shopify-Online%20Store%202.0-95bf47.svg)](https://shopify.dev/docs/storefronts/themes)
-[![Tests: node --test](https://img.shields.io/badge/tests-node%20--test-informational.svg)](test)
 [![Live demo](https://img.shields.io/badge/demo-GitHub%20Pages-222.svg)](https://asimcreative.github.io/shopify-theme-performance-checklist/)
 
 Most "speed up your Shopify store" advice stops at "compress your images and remove apps". This checklist shows **what to change in the theme code**: the exact Liquid filters, parameters and patterns, with the code before and after, why it matters, and which Core Web Vital it improves. It is written for store owners who edit their theme, freelancers who audit stores, and theme developers.
