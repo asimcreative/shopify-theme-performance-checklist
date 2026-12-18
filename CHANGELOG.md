@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- Importing a progress file that has the checklist's format marker but no `items` object (a hand-edited or truncated export) no longer replaces your current progress with nothing. The import is refused with a message and your progress is kept.
+
 ## 1.0.1 - 2026-12-17
 
 ### Fixed

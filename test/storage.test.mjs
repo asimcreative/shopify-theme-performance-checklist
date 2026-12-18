@@ -48,3 +48,11 @@ test('import rejects other files with a readable message', () => {
   assert.throws(() => importState('nope', ids), /not valid JSON/);
   assert.throws(() => importState('{"items":{}}', ids), /not exported from this checklist/);
 });
+
+test('import refuses a checklist file without items instead of clearing progress', () => {
+  const header = '"format":"shopify-theme-performance-checklist","version":1';
+  assert.throws(() => importState(`{${header}}`, ids), /no checklist progress/);
+  assert.throws(() => importState(`{${header},"items":null}`, ids), /no checklist progress/);
+  assert.throws(() => importState(`{${header},"items":["a"]}`, ids), /no checklist progress/);
+  assert.deepEqual(importState(`{${header},"items":{}}`, ids), {});
+});
