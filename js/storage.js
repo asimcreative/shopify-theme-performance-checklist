@@ -54,5 +54,9 @@ export function importState(text, validIds) {
   if (!data || data.format !== FORMAT) {
     throw new Error('This file was not exported from this checklist.');
   }
+  // Without an items object, importing would silently clear the current progress.
+  if (!data.items || typeof data.items !== 'object' || Array.isArray(data.items)) {
+    throw new Error('This file has no checklist progress in it. Your current progress was kept.');
+  }
   return sanitize(data.items, validIds);
 }
