@@ -7,6 +7,7 @@ All notable changes to this project are documented in this file. The format foll
 ### Fixed
 
 - Importing a progress file that has the checklist's format marker but no `items` object (a hand-edited or truncated export) no longer replaces your current progress with nothing. The import is refused with a message and your progress is kept.
+- Score panel: clicking an area (Images, Fonts, ...) while the search or a filter hides it did nothing. The filters are now cleared so the link lands on the area; they stay as they are when the area is visible.
 
 ## 1.0.1 - 2026-12-17
 

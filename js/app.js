@@ -161,6 +161,13 @@ function syncItems() {
   }
 }
 
+function clearFilters() {
+  $('#search').value = '';
+  $('#status-filter').value = 'all';
+  $('#impact-filter').value = 'all';
+  applyFilters();
+}
+
 function applyFilters() {
   const query = $('#search').value.trim().toLowerCase();
   const terms = query ? query.split(/\s+/) : [];
@@ -224,12 +231,7 @@ async function copyText(text) {
 function openItem(id) {
   const li = document.getElementById(`item-${id}`);
   if (!li) return;
-  if (li.hidden) {
-    $('#search').value = '';
-    $('#status-filter').value = 'all';
-    $('#impact-filter').value = 'all';
-    applyFilters();
-  }
+  if (li.hidden) clearFilters();
   li.querySelector('details').open = true;
   li.scrollIntoView({ block: 'start' });
   li.querySelector('.item-check').focus({ preventScroll: true });
@@ -260,6 +262,12 @@ function bindEvents() {
       const ok = await copyText(byId.get(id)[side]);
       toast(ok ? `${side === 'after' ? 'After' : 'Before'} code copied.` : 'Copy failed. Select the code and copy it manually.');
     }
+  });
+
+  // A link to an area hidden by the search or filters would lead nowhere.
+  $('#bars').addEventListener('click', (event) => {
+    const link = event.target.closest('.bar-link');
+    if (link && document.querySelector(link.getAttribute('href')).hidden) clearFilters();
   });
 
   $('#next').addEventListener('click', (event) => {
