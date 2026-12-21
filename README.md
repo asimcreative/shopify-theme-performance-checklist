@@ -104,7 +104,7 @@ The page uses ES modules, which browsers do not load from `file://`, so use the 
 npm test
 ```
 
-`node --test` checks that every item is complete (ids, impact, metrics, steps, before and after), that every **Liquid sample has balanced tags** and closed output tags, that JavaScript samples parse, that "after" samples never reintroduce `img_url`, `{% include %}`, Google Fonts links or blocking scripts, that `CHECKLIST.md` matches the data, and that the page has its meta tags, local assets and labelled controls. Scoring and storage (including broken or blocked `localStorage` and invalid imports) have their own tests.
+Run `npm install` once first: jsdom is needed for the page tests. `node --test` checks that every item is complete (ids, impact, metrics, steps, before and after), that every **Liquid sample has balanced tags** and closed output tags, that JavaScript samples parse, that "after" samples never reintroduce `img_url`, `{% include %}`, Google Fonts links or blocking scripts, that `CHECKLIST.md` matches the data, and that the page has its meta tags, local assets and labelled controls. Scoring and storage (including broken or blocked `localStorage` and invalid imports) have their own tests, and `test/app.test.mjs` runs the page script against `index.html` in jsdom.
 
 ## FAQ
 
