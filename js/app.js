@@ -173,6 +173,7 @@ function applyFilters() {
   const terms = query ? query.split(/\s+/) : [];
   const status = $('#status-filter').value;
   const impact = $('#impact-filter').value;
+  const focused = document.activeElement;
   let shown = 0;
   for (const li of document.querySelectorAll('.item')) {
     const itemStatus = state[li.dataset.id] ?? 'todo';
@@ -195,6 +196,21 @@ function applyFilters() {
   } else if (shown > 0 && empty) {
     empty.remove();
   }
+  keepFocus(focused);
+}
+
+/**
+ * Ticking an item can make the current filter hide it. Without this the
+ * keyboard focus is lost and Tab starts again at the top of the page.
+ */
+function keepFocus(focused) {
+  const item = focused?.closest('.item');
+  if (!item?.hidden) return;
+  const all = [...document.querySelectorAll('.item')];
+  const at = all.indexOf(item);
+  const next = all.slice(at).find((li) => !li.hidden) ?? all.slice(0, at).findLast((li) => !li.hidden);
+  const control = focused.matches('.na-toggle') ? '.na-toggle' : '.item-check';
+  (next?.querySelector(control) ?? $('#status-filter')).focus();
 }
 
 function update({ save = true } = {}) {
