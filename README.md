@@ -80,7 +80,7 @@ See [CHECKLIST.md](CHECKLIST.md) for all 45 items.
 git clone https://github.com/asimcreative/shopify-theme-performance-checklist.git
 cd shopify-theme-performance-checklist
 npm start
-# open http://localhost:8080 (PORT=3000 npm start for another port)
+# open http://127.0.0.1:8080 (PORT=3000 npm start for another port, HOST=0.0.0.0 to open it to your network)
 ```
 
 The page uses ES modules, which browsers do not load from `file://`, so use the small built-in server (no dependencies).
